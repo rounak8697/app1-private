@@ -1,5 +1,4 @@
-@Library('my-first-lib@main')
-
+@Library('my-first-lib@main') _
 pipeline {
   agent any
   environment {
