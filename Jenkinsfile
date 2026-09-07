@@ -1,3 +1,5 @@
+@Library('my-first-lib@main')
+
 pipeline {
   agent any
   environment {
@@ -9,14 +11,13 @@ pipeline {
   stages {
     stage('Build') {
       steps {
-        sh "docker build -t ${REPO}:${TAG} ."
+        buildImage()
       }
     }
 
     stage('Deploy') {
       steps {
-        sh "docker rm -f ${REPO} || true"
-        sh "docker run -d -p ${PORT}:${PORT} --name ${REPO} ${REPO}:${TAG}"
+          deployApp()
       }
     }
   }
